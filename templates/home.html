@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Mineração de Texto Steam</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1b2838;
+            color: #c7d5e0;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            color: #66c0f4;
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #2a475e;
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 220px;
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+
+        .grafico {
+            margin-top: 30px;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #444;
+        }
+
+        th {
+            background-color: #2a475e;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <h1>Dashboard de Mineração de Texto - Reviews Steam</h1>
+
+    <p>
+Projeto desenvolvido para aplicação de técnicas de Mineração de Texto em reviews da Steam.
+
+Foram coletadas 5.872 avaliações reais de usuários e aplicadas técnicas de pré-processamento, vetorização, classificação de sentimento, modelagem de tópicos e benchmark experimental.
+</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Reviews Processadas</h3>
+            <h2>{{ total_reviews }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Melhor Técnica</h3>
+            <h2>{{ melhor_tecnica }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>F1 Score</h3>
+            <h2>{{ melhor_f1 }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Reviews Brutas</h3>
+            <h2>{{ reviews_brutas }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Reviews Descartadas</h3>
+            <h2>{{ reviews_descartadas }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Coherence LDA</h3>
+            <h2>{{ coherence_score }}</h2>
+        </div>
+
+    </div>
+
+    <div class="grafico">
+
+        <h2>Benchmark</h2>
+
+        {{ benchmark_html|safe }}
+
+    </div>
+
+    <div class="grafico">
+
+        <h2>Comparação de Métricas</h2>
+
+        <img src="{{ url_for('static', filename='graficos/comparacao_metricas.png') }}">
+
+    </div>
+
+    <div class="grafico">
+
+        <h2>Comparação de Tempo</h2>
+
+        <img src="{{ url_for('static', filename='graficos/comparacao_tempo.png') }}">
+
+    </div>
+
+    <div class="grafico">
+
+        <h2>Bag of Words</h2>
+
+        <img src="{{ url_for('static', filename='graficos/bag_of_words.png') }}">
+
+    </div>
+
+    <div class="grafico">
+
+        <h2>Word Cloud</h2>
+
+        <img src="{{ url_for('static', filename='graficos/wordcloud_corpus.png') }}">
+
+    </div>
+
+    <div class="grafico">
+
+        <h2>Tópicos LDA</h2>
+
+        <ul>
+
+        {% for topico in topicos %}
+
+            <li>
+                <strong>Tópico {{ topico.topico }}— {{ topico.nome }}</strong><br>
+                {{ topico.termos_principais }}
+            </li>
+
+            <br>
+
+        {% endfor %}
+
+        </ul>
+
+    </div>
+
+</body>
+</html>
